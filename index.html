@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Checker Dashboard - Customer Service Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 URL Checker Dashboard</h1>
+            <p class="subtitle">Verify link functionality before sharing with customers</p>
+        </header>
+
+        <div class="cors-notice">
+            <span class="notice-icon">⚠️</span>
+            <p><strong>Important:</strong> Due to browser security (CORS), some URLs may not be fully testable. This tool validates URL format and attempts connectivity checks where possible.</p>
+        </div>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="urlInput">Enter URL to Check:</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            placeholder="https://example.com"
+                            aria-label="URL input field"
+                        />
+                        <button id="checkBtn" class="btn btn-primary" aria-label="Check URL">
+                            <span class="btn-text">Check URL</span>
+                            <span class="btn-loading" style="display: none;">Checking...</span>
+                        </button>
+                        <button id="clearBtn" class="btn btn-secondary" aria-label="Clear input">Clear</button>
+                    </div>
+                    <p class="input-hint">Enter a complete URL including http:// or https://</p>
+                </div>
+
+                <div class="bulk-check-toggle">
+                    <button id="toggleBulkBtn" class="btn btn-link">Switch to Bulk Check</button>
+                </div>
+
+                <div class="bulk-input-group" id="bulkInputGroup" style="display: none;">
+                    <label for="bulkUrlInput">Check Multiple URLs (one per line):</label>
+                    <textarea 
+                        id="bulkUrlInput" 
+                        rows="5" 
+                        placeholder="https://example.com&#10;https://another-site.com&#10;https://third-site.com"
+                        aria-label="Bulk URL input field"
+                    ></textarea>
+                    <button id="checkBulkBtn" class="btn btn-primary">Check All URLs</button>
+                </div>
+            </section>
+
+            <div class="content-wrapper">
+                <section class="results-section">
+                    <h2>Check Results</h2>
+                    <div id="resultsContainer" class="results-container">
+                        <div class="empty-state">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="30" stroke="#e2e8f0" stroke-width="2"/>
+                                <path d="M32 20v24M20 32h24" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <p>No URLs checked yet. Enter a URL above to get started.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="history-section">
+                    <div class="history-header">
+                        <h2>Recent Checks</h2>
+                        <button id="clearHistoryBtn" class="btn btn-small" aria-label="Clear history">Clear</button>
+                    </div>
+                    <div id="historyContainer" class="history-container">
+                        <p class="empty-history">No history yet</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
